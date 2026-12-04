@@ -39,3 +39,32 @@ A/B を別々の loopback endpoint と別々の fixture issuer に結び付け�
 EC2 running の合成観測、独立した Java status、今回の署名付き synthetic-login、model RUNNING
 の順を検証する。実 Minecraft login を実装・観測したものではない。status-only、部分証拠、
 timeout、旧操作、他 world の issuer では完了しない。C の受付も検証し、2台を上限にしない。
+
+## 測定準備と再現コマンド
+
+起点は **START リクエスト受付**、終点は **対象 world にプレイヤーが実際に入れた時刻**。
+EC2 running、Java status、接続確認、player join は別 event とし、前3つを終点へ代入しない。
+通常起動は2分目標・5分上限。A/B同時試験は干渉確認の一ケースで、台数の固定上限ではない。
+world/run ごとに計測を分け、時計・受付/各観測時刻の出典と精度、失敗/未到達も保持する。
+実計測ではログだけから join を認定せず、資格検証した player 側と server/world 側の証拠を要する。
+
+```sh
+tools/dev-env run -- uv run python -m tests.integration.dedicated_connection_local --output /tmp/NEW_UNIQUE_OUTPUT
+```
+
+output directory は未作成の専用 path を選ぶ。`qualification.json` に合成試験結果と
+計測 schema のリハーサルを出力する。A=90秒、B=240秒は **固定した合成値** であり実測ではない。
+実測 field は常に null、実 player join は false。synthetic outcome にだけ2分/5分判定を付ける。
+署名鍵・signature・nonce・認証情報は出力しない。新しいキー/challenge を使っても結果 schema と
+合成時刻は再現できる。実測値は今回0件である。
+
+### 別アカウント検証へ進む前の必要条件
+
+- ユーザー指定の検証 account/region/namespace と caller identity、対象 world/host/binding の正本。
+- 発行者と独立 player 観測者の実装・信頼 anchor・資格検証、侵害/rotation/失効/再利用対策。
+- 実 Minecraft version/MOD の login/プレイヤー参加確認方法と、join 証拠を今回の接続へ結合する仕様。
+- 最小権限、予算上限、監視、テスト data/world の来歴、保存/backup、停止・復旧・cleanup 計画。
+- 明示承認の対象: account 接続、IAM/鍵・秘密配布、EC2/EBS 等の作成/起動と課金、ネットワーク/
+  DNS/公開設定、配布、実 player 接続、停止/cleanup や data 操作。コード PR の承認で代用しない。
+
+今回これらの値や認証フローを決定せず、AWS/Discord/SNS/実 Minecraft へ接続しない。

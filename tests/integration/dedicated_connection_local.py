@@ -9,6 +9,7 @@ from pathlib import Path
 
 from infrastructure.dedicated.connection_evidence import ConnectionTarget, Endpoint
 from infrastructure.dedicated.game import HostState
+from infrastructure.dedicated.start_measurement import Milestone, SyntheticStartTimeline
 from infrastructure.dedicated.stopped_start import StartProgress, StoppedHostWorker
 from tests.dedicated_connection_fixture import SyntheticConnectionPorts, local_java_status
 from tests.unit.test_dedicated_connection_evidence import LocalAuthority
@@ -44,6 +45,14 @@ def run() -> dict[str, object]:
             completed = list(pool.map(lambda row: worker.advance(row.operation), rows.values()))
         assert completed == [StartProgress.READY, StartProgress.READY]
         assert len(ports.requests) == 2
+        measurements = {}
+        for key, target in targets.items():
+            timeline = SyntheticStartTimeline(target, accepted_ms=0)
+            timeline.record(target, Milestone.EC2_RUNNING, at_ms=10_000)
+            timeline.record(target, Milestone.JAVA_STATUS, at_ms=20_000)
+            timeline.record(target, Milestone.CONNECTION, at_ms=21_000)
+            timeline.record(target, Milestone.PLAYER_JOIN, at_ms=90_000 if key == "A" else 240_000)
+            measurements[key] = timeline.report()
         return {
             "qualification": "local-synthetic-only",
             "real_aws_connected": False,
@@ -55,6 +64,7 @@ def run() -> dict[str, object]:
                 for key in sorted(rows)
             },
             "two_worlds_is_capacity_limit": False,
+            "measurement_rehearsal": measurements,
         }
 
 

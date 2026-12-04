@@ -66,6 +66,9 @@ def test_partial_timeout_or_old_evidence_never_finishes(peer: tuple[Peer, Any], 
     assert worker.advance(operation) == StartProgress.WAITING
     ports.state = HostState.RUNNING
     ports.fault = fault
+    if fault == "timeout":
+        ports.fault = ""
+        _state.mode = "timeout"
     if fault == "status-only":
         ports.assurance = "java-status"
     if fault == "old-start":
