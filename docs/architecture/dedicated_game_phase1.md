@@ -52,6 +52,41 @@ host世代・writer版に紐づく検証用ホストを持つ場合だけ進め�
 - 起動要求の受理と完了を分ける。後続の観測で同じホストのEC2が起動し、現在の
   操作・Gameに対応するMinecraftの接続確認が取れた場合だけRUNNINGにする。
   ただのポート開放やEC2起動だけでは完了にしない。
-- 保存先の条件付き更新、AWSアダプター、Minecraft確認側の識別・再試行・タイムアウト、
+- 保存先の条件付き更新、実AWSへの接続、Minecraft確認側の識別・再試行・タイムアウト、
   不明状態からの復旧は後続。現段階はポートと模擬テストだけで、既存配布や実AWSに繋がない。
   未作成／退避済みホスト、新規作成、DNS、STOP、RESET、Discord／Webも対象外。
+
+## EC2 START アダプター（未接続の repository slice）
+
+`infrastructure.dedicated.ec2_start.Ec2StartAdapter` は上記 worker のポートを実装する。
+SYS-001、STA-001/003 の検証用 slice であり、旧方式の SYS-002 や本番契約は変更しない。
+呼出側が信頼できる設定から渡す完全な `RegisteredHost` と sandbox 期待値を固定し、
+worker の記録だけを登録情報の正本にしない。STS と EC2 は注入された信頼できる
+SDK session の同じ固定 credential snapshot を使用する。既定の profile や認証はここで選ばない。
+
+- 環境・namespace・登録 binding/instance、client region、STS の Account を照合する。
+  DescribeInstances は明示 instance ID 一件だけを要求し、返却 instance と reservation
+  OwnerId の完全一致を要求する。空・重複・ページ継続は拒否する。
+- worker の claim 後、送信直前にも同じ照合と STOPPED 観測を繰り返す。
+  不一致や観測失敗では書き込まない。claim 後なら claim を保持し、次の advance は
+  UNCERTAIN となる。照合と AWS 操作を原子的にする保証ではない。
+- SDK client は `standard` / `total_max_attempts=1`、connect/read timeout 各2秒。
+  環境の retry 設定より優先し、設定済み endpoint の環境変数からの暗黙上書きを無効にする。
+  StartInstances は一件だけ送信し、SDK 内を含め再送しない。サービスエラー・通信失敗・
+  不正な応答は成否不明として worker の UNCERTAIN に渡す。正常な同一 instance の
+  stopped → pending/running 応答は受付だけで、WAITING を返す。
+- EC2 が running になっても、別途注入した Minecraft proof がない限り RUNNING にしない。
+  Minecraft 確認の実装・永続ストア・実環境の tag/IAM 検証・権限設計・配布入口との接続・
+  credential 更新時の client 再構成・不明状態の復旧は後続。アダプター単独で呼ばず、
+  永続 CAS を実装した worker として接続するまで実運用可能とは扱わない。
+
+テストは仮資格情報だけを使い、非 loopback 接続を禁止する。実 Boto3 client が
+ローカル HTTP fixture に送る 5xx・read timeout・不正 XML を注入し、START の HTTP
+一回、UNCERTAIN、同じ操作の再 advance で送信ゼロを確認する。正常受付・Minecraft
+未確認時の WAITING・各照合不一致での書込みゼロも worker 経由で確認する。
+
+仕様参照:
+[Botocore retry 設定](https://docs.aws.amazon.com/botocore/latest/reference/config.html)、
+[StartInstances 応答](https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/start_instances.html)、
+[DescribeInstances 所有者](https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/describe_instances.html)、
+[GetCallerIdentity Account](https://docs.aws.amazon.com/boto3/latest/reference/services/sts/client/get_caller_identity.html)。
