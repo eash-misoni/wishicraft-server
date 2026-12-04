@@ -90,3 +90,26 @@ SDK session の同じ固定 credential snapshot を使用する。既定の prof
 [StartInstances 応答](https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/start_instances.html)、
 [DescribeInstances 所有者](https://docs.aws.amazon.com/boto3/latest/reference/services/ec2/client/describe_instances.html)、
 [GetCallerIdentity Account](https://docs.aws.amazon.com/boto3/latest/reference/services/sts/client/get_caller_identity.html)。
+
+## START 状態の永続化候補（専用 DynamoDB アダプター）
+
+既存 repository の条件付き DynamoDB 方針に合わせ、`DynamoStartStore` を隔離する。
+実テーブルは作らず、既存テーブルへ接続しない。候補 schema は文字列 partition key
+`game_id` と version 1 の canonical JSON `record`。専用 namespace 配下の明示 table 名と
+single-attempt/期待 region の SDK client を注入し、Game・host・操作の完全 binding を保存する。
+client のアカウント・テーブル所有者/IAM の実検証と接続は未実装であり、namespace 名だけを
+所有権の証明とはしない。実運用の資格情報や共有テーブルを渡す入口は追加しない。
+
+- 初期登録は `attribute_not_exists(game_id)`。同一 Game の登録を置き換えない。
+- 読取りは strongly consistent。CAS は保存済み canonical JSON 全体と `before` の完全一致を
+  DynamoDB の条件式で要求し、世代・writer・操作・dispatch・host 等の古い更新を拒否する。
+- 遷移は UNSENT → CLAIMED → ACCEPTED → COMPLETE、または CLAIMED → UNCERTAIN だけ。
+  CLAIMED/UNCERTAIN を UNSENT に戻さず、claim 応答喪失でも再起動後の再発行を許可しない。
+  条件不成立と通信等の成否不明を区別する。成否不明の write は再送せず readback を要求する。
+- 完了記録の削除・TTL・次の START への再初期化・admission/STOP との結合・schema migration は
+  後続。record は350,000 bytesで拒否する。履歴を暗黙に削って通さない。
+
+SDK Stubber で strongly consistent read と完全 CAS の実パラメータを確認し、ローカルの
+atomic conditional-item model で並行 claim の成功1件、古い binding の拒否、応答喪失後の
+adapter 再生成を確認する。実 DynamoDB の統合・durability/障害復旧保証を実証したものではない。
+[PutItem の条件付き更新仕様](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)。
