@@ -82,7 +82,7 @@ def test_valid_synthetic_pair_is_not_real_join_or_application_readiness() -> Non
     verifier = authority.verifier()
     ticket = verifier.challenge(subject, now=1000)
     run, connection = authority.claims(ticket)
-    result = verifier.verify(ticket, run=run, connection=connection, now=1001)
+    result = verifier.verify(ticket, current=target(), run=run, connection=connection, now=1001)
     assert result is not None
     assert result.assurance == "synthetic-login"
     assert not result.real_player_join
@@ -133,7 +133,9 @@ def test_signed_wrong_target_or_previous_start_is_rejected(field: str) -> None:
     verifier = authority.verifier()
     ticket = verifier.challenge(current, now=1000)
     run, connection = authority.claims(ticket)
-    assert verifier.verify(ticket, run=run, connection=connection, now=1001) is None
+    assert (
+        verifier.verify(ticket, current=target(), run=run, connection=connection, now=1001) is None
+    )
 
 
 @pytest.mark.parametrize(
@@ -154,7 +156,9 @@ def test_signed_invalid_metadata_is_rejected(override: dict[str, Any]) -> None:
     verifier = authority.verifier()
     ticket = verifier.challenge(target(), now=1000)
     run, connection = authority.claims(ticket, **override)
-    assert verifier.verify(ticket, run=run, connection=connection, now=1001) is None
+    assert (
+        verifier.verify(ticket, current=target(), run=run, connection=connection, now=1001) is None
+    )
 
 
 def test_forgery_wrong_key_and_tampering_fail() -> None:
@@ -167,7 +171,10 @@ def test_forgery_wrong_key_and_tampering_fail() -> None:
             run = replace(run, payload=run.payload + b" ")
         else:
             run = replace(run, signature=SigningKey.generate().sign(DOMAIN + run.payload).signature)
-        assert verifier.verify(ticket, run=run, connection=connection, now=1001) is None
+        assert (
+            verifier.verify(ticket, current=target(), run=run, connection=connection, now=1001)
+            is None
+        )
 
 
 def test_concurrent_replay_and_restart_are_rejected() -> None:
@@ -178,15 +185,24 @@ def test_concurrent_replay_and_restart_are_rejected() -> None:
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(
             pool.map(
-                lambda _: verifier.verify(ticket, run=run, connection=connection, now=1001),
+                lambda _: verifier.verify(
+                    ticket, current=target(), run=run, connection=connection, now=1001
+                ),
                 range(2),
             )
         )
     assert sum(result is not None for result in results) == 1
-    assert authority.verifier().verify(ticket, run=run, connection=connection, now=1001) is None
+    assert (
+        authority.verifier().verify(
+            ticket, current=target(), run=run, connection=connection, now=1001
+        )
+        is None
+    )
     fresh = verifier.challenge(target(), now=1002)
     assert fresh.nonce != ticket.nonce
-    assert verifier.verify(fresh, run=run, connection=connection, now=1003) is None
+    assert (
+        verifier.verify(fresh, current=target(), run=run, connection=connection, now=1003) is None
+    )
 
 
 def test_expired_pair_and_independent_transcript_mismatch_fail() -> None:
@@ -197,7 +213,10 @@ def test_expired_pair_and_independent_transcript_mismatch_fail() -> None:
         run, connection = authority.claims(ticket)
         if now == 1001:
             _, connection = authority.claims(ticket, transcript=b"different-connection")
-        assert verifier.verify(ticket, run=run, connection=connection, now=now) is None
+        assert (
+            verifier.verify(ticket, current=target(), run=run, connection=connection, now=now)
+            is None
+        )
 
 
 def test_status_pair_does_not_claim_login() -> None:
@@ -205,7 +224,7 @@ def test_status_pair_does_not_claim_login() -> None:
     verifier = authority.verifier()
     ticket = verifier.challenge(target(), now=1000)
     run, connection = authority.claims(ticket, assurance="java-status")
-    result = verifier.verify(ticket, run=run, connection=connection, now=1001)
+    result = verifier.verify(ticket, current=target(), run=run, connection=connection, now=1001)
     assert result is not None and result.assurance == "java-status"
     assert not result.real_player_join
 
@@ -216,3 +235,20 @@ def test_same_key_cannot_fill_both_independent_roles() -> None:
         ConnectionVerifier(
             domain="fixture", run_issuer=Issuer("run", key), observer=Issuer("observer", key)
         )
+
+
+@pytest.mark.parametrize("changed", ["operation", "endpoint"])
+def test_current_target_change_invalidates_unexpired_outstanding_challenge(changed: str) -> None:
+    subject = target()
+    authority = LocalAuthority(subject)
+    verifier = authority.verifier()
+    ticket = verifier.challenge(subject, now=1000)
+    run, connection = authority.claims(ticket)
+    current = (
+        replace(subject, operation=replace(subject.operation, request_id="new-current-start"))
+        if changed == "operation"
+        else replace(subject, endpoint=Endpoint("127.0.0.2", 25565))
+    )
+    assert (
+        verifier.verify(ticket, current=current, run=run, connection=connection, now=1001) is None
+    )

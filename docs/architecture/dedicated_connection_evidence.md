@@ -18,6 +18,9 @@ payload 内の鍵や発行元指定を信用せず、role ごとに固定した�
 発行元/domain、全 target、nonce、接続 digest、期限、証拠 level を厳密に確認する。
 challenge は検証試行で一回だけ消費し、並行再利用を拒否する。検証者再起動で未処理 challenge
 を引き継がず、古い応答を拒否する。永続 replay ledger や失効/鍵 rotation は後続。
+検証時には信頼できる現在の登録/操作 snapshot も必須とし、challenge 発行後に world/run/
+接続先が更新されていれば期限内でも拒否する。snapshot を証拠自身から反映しない。
+観測後の競合は worker の最終 CAS でも拒否する。証拠と実世界を原子的に固定する保証ではない。
 
 Java status、synthetic login、実 login acceptance、player joined は異なる level とする。
 今回の fixture は **synthetic login** だけ。Java status を login/join に読み替えない。

@@ -153,12 +153,19 @@ class ConnectionVerifier:
         return data
 
     def verify(
-        self, ticket: Challenge, *, run: SignedClaim, connection: SignedClaim, now: int
+        self,
+        ticket: Challenge,
+        *,
+        current: ConnectionTarget,
+        run: SignedClaim,
+        connection: SignedClaim,
+        now: int,
     ) -> VerifiedConnection | None:
         with self._lock:
             pending = self._pending.pop(ticket.nonce, None)
         if (
             pending != ticket
+            or canonical(asdict(ticket.target)) != canonical(asdict(current))
             or type(now) is not int
             or not ticket.issued_at <= now < ticket.expires_at
         ):

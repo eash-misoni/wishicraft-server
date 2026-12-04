@@ -85,7 +85,9 @@ class SyntheticConnectionPorts(Ports):
         )
         if self.fault == "partial":
             connection = run
-        verdict = verifier.verify(ticket, run=run, connection=connection, now=self.now + 1)
+        verdict = verifier.verify(
+            ticket, current=target, run=run, connection=connection, now=self.now + 1
+        )
         # This promotion is deliberately confined to tests, with a synthetic level.
         ready = verdict is not None and verdict.assurance == "synthetic-login"
         if ready:
