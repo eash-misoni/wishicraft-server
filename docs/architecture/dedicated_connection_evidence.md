@@ -42,6 +42,9 @@ A/B を別々の loopback endpoint と別々の fixture issuer に結び付け�
 EC2 running の合成観測、独立した Java status、今回の署名付き synthetic-login、model RUNNING
 の順を検証する。実 Minecraft login を実装・観測したものではない。status-only、部分証拠、
 timeout、旧操作、他 world の issuer では完了しない。C の受付も検証し、2台を上限にしない。
+合成証拠の接続 digest も固定の label から作らず、loopback peer が取得した今回の
+handshake/status/ping 記録（テスト用 peer では今回の ping）から作る。再接続の fresh nonce
+で記録が変わることを検証する。これは login/join の証明へ格上げしない。
 
 ## 測定準備と再現コマンド
 

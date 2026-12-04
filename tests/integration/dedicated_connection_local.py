@@ -18,7 +18,7 @@ from tests.unit.test_dedicated_stopped_start import LEGACY, SANDBOX, Store, reco
 
 def run() -> dict[str, object]:
     with local_java_status() as first, local_java_status() as second:
-        protocols = {"A": first, "B": second}
+        protocols = {"A": first[0], "B": second[0]}
         rows = {name: record(name) for name in protocols}
         targets = {
             key: ConnectionTarget(
@@ -33,6 +33,7 @@ def run() -> dict[str, object]:
             targets=targets,
             authorities={k: LocalAuthority(v) for k, v in targets.items()},
             protocols=protocols,
+            connection_records={"A": lambda: first[1][-1], "B": lambda: second[1][-1]},
         )
         store = Store(rows.copy())
         worker = StoppedHostWorker(store, ports, SANDBOX, LEGACY)
