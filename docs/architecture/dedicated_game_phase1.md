@@ -1,5 +1,9 @@
 # Game別EC2: 検証用の境界と状態モデル (Phase 1)
 
+接続証拠と測定準備の verifier-only proposal は
+[Dedicated connection evidence](dedicated_connection_evidence.md) を参照する。
+実 issuer/login/player join の資格検証は未実施で、既存の fail-closed 境界は維持する。
+
 この段階はリポジトリ上の契約とテストだけ。新規モデルは従来のLambda配布物に含めない。既存環境の SYS-002（単一実行）、
 既存の設定・CDK入口・API・Discord・実行経路は変更しない。新しいAWSリソースや
 権限、DNS、認証情報は作成・検証しない。
