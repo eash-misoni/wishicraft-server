@@ -113,3 +113,28 @@ SDK Stubber で strongly consistent read と完全 CAS の実パラメータを�
 atomic conditional-item model で並行 claim の成功1件、古い binding の拒否、応答喪失後の
 adapter 再生成を確認する。実 DynamoDB の統合・durability/障害復旧保証を実証したものではない。
 [PutItem の条件付き更新仕様](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)。
+
+## Minecraft Java 確認と未実装の本人性境界
+
+`JavaStatusProbe` は明示 endpoint/protocol version で Java Server List Ping を行い、
+構造を検査した status JSON と新しい8-byte nonce の ping/pong を期限内に要求する。
+TCP 接続、ログ、MOTD だけでは成功せず、packet size・VarInt・全体 deadline を制限する。
+これは Java status protocol の応答確認までで、login acceptance・MOD 互換性や Game/
+host/operation の本人性を証明しない。DNS/endpoint の配置や protocol version の選択も行わない。
+
+現仕様には信頼できる run 証明の発行元・配布経路・検証方式がない。これを想定で補わず、
+`UnattestedMinecraftProbe` は登録先一致の protocol 応答を観測しても常に
+`accepts_connections=False` を返す。MOTD に正しい識別子が書かれていても、古い操作の
+文字列や過去の応答でも本人性を認めない。worker は WAITING を保ち、RUNNING にしない。
+「呼出側が渡した識別子をそのまま返す verifier」や任意の真偽 callback を信頼源として追加しない。
+
+後続には、信頼できる実行者が Game/world/host/writer/操作へ結び付けた証明を発行し、
+期待 target と現在の nonce/接続へ結合し、失効・再利用・旧 run を拒否できる独立検証契約が必要。
+その発行者や credential、既存 runtime/認証への接続は今回確定・実装しない。
+この境界を実装・実環境で資格検証するまで Minecraft readiness adapter の完成とは扱わない。
+
+ローカル模擬相手で正常 Java status、新しい ping/pong、replay pong の拒否、TCP-only、
+timeout、過大 packet、MOTD 上の別 Game/世代/古い操作・正しい識別子の反映を検証する。
+最後の4ケースはいずれも本人性なしで拒否される。実 Minecraft client login、Vanilla/MOD
+server、実ネットワーク、実 run 証明の正常系は未検証。
+[Java Server List Ping protocol](https://minecraft.wiki/w/Java_Edition_protocol/Server_List_Ping)。
