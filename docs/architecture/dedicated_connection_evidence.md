@@ -31,3 +31,11 @@ MOD handshake、実 world 内 player join の確認元、検証 AWS account の�
 既存 Lambda/CDK/設定/IAM、未作成ホスト、退避、STOP/RESET は変更しない。
 
 [PyNaCl Ed25519 の標準署名 API](https://pynacl.readthedocs.io/en/latest/signing/)。
+
+## worker 経由のローカル統合
+
+`tests.dedicated_connection_fixture` と `tests.integration.dedicated_connection_local` は test-only。
+A/B を別々の loopback endpoint と別々の fixture issuer に結び付け、並行 START 受付、
+EC2 running の合成観測、独立した Java status、今回の署名付き synthetic-login、model RUNNING
+の順を検証する。実 Minecraft login を実装・観測したものではない。status-only、部分証拠、
+timeout、旧操作、他 world の issuer では完了しない。C の受付も検証し、2台を上限にしない。
