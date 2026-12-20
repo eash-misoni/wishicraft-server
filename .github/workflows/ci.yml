@@ -158,6 +158,32 @@ jobs:
       - name: Verify Common and Game policy through real Reset generations
         run: sudo --preserve-env=CI python3 tests/integration/targeted_runtime_docker.py --whitelist-reset
 
+  dedicated-real-client-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      WISHICRAFT_REAL_JOIN_OUTPUT: /tmp/wishicraft-dedicated-real-client-start
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: tools/dev-env run -- uv sync --frozen --all-groups
+      - name: Hold A while B joins through the test-only dedicated worker
+        run: >-
+          tools/dev-env run -- uv run --frozen python
+          -m tests.integration.dedicated_real_client_start
+          --output "$WISHICRAFT_REAL_JOIN_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dedicated-real-client-start-evidence
+          path: ${{ env.WISHICRAFT_REAL_JOIN_OUTPUT }}/evidence
+          if-no-files-found: warn
+          retention-days: 7
+
   lambda-artifact:
     runs-on: ubuntu-latest
     timeout-minutes: 20
