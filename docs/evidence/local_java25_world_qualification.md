@@ -1,5 +1,7 @@
 # 修正版 Java / 使い捨て world 参加確認
 
+標準 entrypoint / Compose の追加検証は [別の検証記録](local_java25_compose_qualification.md) を参照。
+
 ## 結果（2026-12-20 UTC）
 
 固定 Vanilla 26.2 と候補 image 内の実 Minecraft JVM を使用し、以下を別々に確認した。
