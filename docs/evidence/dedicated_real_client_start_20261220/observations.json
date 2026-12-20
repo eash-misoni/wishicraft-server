@@ -1,0 +1,114 @@
+{
+  "scope": "test-only-worker-model-with-real-local-joins",
+  "raw_real_minecraft_join_observed": true,
+  "fixture_claim_assurance": "synthetic-login",
+  "production_application_readiness": false,
+  "production_attester_qualified": false,
+  "verified_claim_real_player_join": false,
+  "real_aws_connected": false,
+  "status_only_pending": true,
+  "b_complete_a_held": {
+    "a_pending": true,
+    "a_join_confirmed_ns": null,
+    "a_test_ready": false,
+    "b_test_ready": true,
+    "at_ns": 21693386675329
+  },
+  "wrong_observation_rejected": {
+    "test_ready": false,
+    "a_join_confirmed_ns": null,
+    "source_game": "game-local-b",
+    "target_game": "game-local-a"
+  },
+  "execution_requests": {
+    "game-local-a": 1,
+    "game-local-b": 1
+  },
+  "measurement": {
+    "game-local-a": {
+      "local_start_accepted_ns": 21643224886015,
+      "test_ready": true,
+      "join_confirmed_ns": 21698617639162,
+      "elapsed_upper_bound_ms": 55392.753147,
+      "model_approved_ns": 21698627954025,
+      "client_invoked_ns": 21693545564808,
+      "local_observation_received_ns": 21698617639162
+    },
+    "game-local-b": {
+      "local_start_accepted_ns": 21643235230501,
+      "test_ready": true,
+      "join_confirmed_ns": 21693382315089,
+      "elapsed_upper_bound_ms": 50147.084588,
+      "model_approved_ns": 21693386488327,
+      "client_invoked_ns": 21688720324344,
+      "local_observation_received_ns": 21693382315089
+    }
+  },
+  "clock": "controller monotonic_ns; join lies within invocation/receipt interval; not AWS timing",
+  "two_worlds_is_capacity_limit": false,
+  "dependency_heads": {
+    "worker_pr29": "7aa20ac7dac3be9b985d9923d773acb53bf75e90",
+    "reused_client_and_join_gate_pr30": "081cb8fac6cf0afffa89d6b942c2cc1bef4e5d2c"
+  },
+  "preparation_starts_per_game": 1,
+  "runtime": {
+    "game-local-a": {
+      "container_id": "cf42a5147b50e8f86de2f33ff2c56070a8dde40b375136d1f14afac94c3bcd93",
+      "started_at": "2026-12-20T13:55:19.091036794Z",
+      "preparation_finished_at": "2026-12-20T13:54:34.594037406Z",
+      "endpoint": {
+        "address": "127.0.0.1",
+        "port": 25565
+      }
+    },
+    "game-local-b": {
+      "container_id": "d38b97b5fa48645fc8b4faffd7d4dfc4223d81c5d4c81e97cf19b80c842ea048",
+      "started_at": "2026-12-20T13:55:18.531176805Z",
+      "preparation_finished_at": "2026-12-20T13:55:08.184690006Z",
+      "endpoint": {
+        "address": "127.0.0.1",
+        "port": 25566
+      }
+    }
+  },
+  "cleanup": {
+    "test_containers_remaining": false,
+    "published_ports": false,
+    "qualified_stop_errors": []
+  },
+  "evidence_sha256": {
+    "game-local-a.status-3.txt": "06d615f4c237d095437fe7c8cd1e587b6be148994f3cb62b083b6a23ac2f6111",
+    "game-local-b.client.log": "d4ffeef36fc7817b121fd063857119c5fea7309b9f59320d04c405cfa3232094",
+    "game-local-b.joined.server.log": "dce8579422b2d534141ba5d02d98b859e179e6519f88855622faf9eccff07aa7",
+    "game-local-a.prepare.stopped.json": "5cdabf072be88300699fc65eb07bae089ea895025521b2c5042123f4dc4b8fbf",
+    "game-local-b.observation.json": "b3083f4e5396fac374ca1a9e76f6f87c90250f6076fd5483762385bde38b0fd4",
+    "game-local-a.client.log": "8a2b78d499909a6c40c46181dd4b951fe6b6bd4f18bc3f658cf5f524bf772d1f",
+    "game-local-a.observation.json": "3203a676bc8f8fc12d542e26202670236fbb4dd2999451e2a28cda418789bedc",
+    "game-local-b.status-1.txt": "57ce43fcc39b8299bc09dbeea5138ba3ee272ac58fbd921394909fff3753e0a6",
+    "game-local-a.runtime.txt": "1a0bb30f7e91577aeeb626e7784e4a81dc1f0d7961cce38eb5e27848b6f7cb97",
+    "game-local-a.joined.server.log": "61c7a21531dc2933b45bcddc3b15f8422d5831224d596c5b52a33c8a3ea37a51",
+    "game-local-a.status-2.txt": "06d615f4c237d095437fe7c8cd1e587b6be148994f3cb62b083b6a23ac2f6111",
+    "game-local-b.status-2.txt": "57ce43fcc39b8299bc09dbeea5138ba3ee272ac58fbd921394909fff3753e0a6",
+    "game-local-a.compose.yaml": "0760008060ec61486aa751ccb76ebae3cfa3828f85f73c4010ec787b350544de",
+    "game-local-a.cleanup.stopped.server.log": "efbc177a69019b02fdc3b0569a9dfc8435a48eaf9eb9a6415ca681e4516894bd",
+    "game-local-a.prepare.stopped.server.log": "51dc98c68c211850d614da76a93abd2b4531e6969e09dd59e310be82caa03002",
+    "game-local-b.runtime.txt": "7610484f6666916042ae26c9c68ec2542599a47eb460db5c224374857e0ed48f",
+    "game-local-b.precreated.json": "6ea8da1cb5ec4d98612e0082049cb8c927f8937bf826e805bf18ebd0afe4c66f",
+    "game-local-b.compose.yaml": "41e6da8ed4634d2bedb5cbf3df5b300340778cd34ccae85eed90514d680b5dbc",
+    "game-local-b.prepare.stopped.json": "2ad065aa3a23c706521e044111fed35808c4efc81e2c2efebe0b3e35bfb9b7a6",
+    "status-tool-preflight.txt": "5eb33b11a67e9d0951af043de82bc33822ba48eeb54d6cab8c7037d5b95a9fe8",
+    "qualification.json": "19a622f4c701a74e4b2c1e5a7a3cc16db8e26258523ac63993724090d6525a68",
+    "game-local-b.prepare.stopped.server.log": "5bdf6b3a02e21693879a8dfa40edd3dab0bc8e43bcd6cdffef9ab2587e0b4a5f",
+    "cleanup.json": "6dac1296e175e57912b715a26293f16b7cc2afcee709485a9743de7286ae00ae",
+    "game-local-b.cleanup.stopped.json": "591394a3cc512a4e5ef1bfe4b5421b1784b3efc6407d02ba9a65d4ff29fefcd3",
+    "game-local-a.precreated.json": "dabd3d80577dc7a06da4621a72fc593077b6dd68009fa132c3f045b2814ef040",
+    "status-tool-help.txt": "f4511daed432e63a0a397bb55afec4c218fa6e3d30edb6afea2459a4ddd7a1d5",
+    "game-local-a.cleanup.stopped.json": "90d1e8405e32d1ae6bf4f6e341f46a7365495c6307f664940bc093dc83738669",
+    "b-complete-a-held.json": "be802282abd0eb919f475f38bb669b2e625053589807ac43ea0c09ba6a4676eb",
+    "game-local-a.status-1.txt": "06d615f4c237d095437fe7c8cd1e587b6be148994f3cb62b083b6a23ac2f6111",
+    "game-local-a.container.json": "bc2434f54e044fc4365428e70c57fd9c4fe8845f8354f04167aac9a01441896c",
+    "game-local-b.cleanup.stopped.server.log": "84d3221131655af1baffe5ea7db5ab6a1d0f68901fe916b4b8b1b707ca12f66c",
+    "wrong-b-observation-for-a.json": "d08a3afb2b0f4aad0bc2629f6720d2e24e8d3e71b7e7f193c9969b27524a99b7",
+    "game-local-b.container.json": "55460db1f0135d579aa066958a5238ff6ef31e21885682d9cb0801b8777948cd"
+  }
+}
