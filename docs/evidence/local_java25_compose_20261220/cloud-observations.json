@@ -1,0 +1,155 @@
+{
+  "standard_entrypoint": true,
+  "rendered_compose": true,
+  "rcon_password_file_and_nested_writable_mounts": true,
+  "rcon_authenticated_save": true,
+  "graceful_stop": true,
+  "distinct_process_and_client_persistence": true,
+  "stock_host_apply_qualified": false,
+  "stock_persistence_predicate_qualified": false,
+  "sessions": [
+    {
+      "player": "CompFirst",
+      "entity": 42,
+      "reads": {
+        "nbt_101": "\"wishicraft-compose-A-882c83e8-6f28-4190-8d2d-d6381f65391c\"",
+        "nbt_102": "\"progress-before-client\"",
+        "nbt_103": "\"progress-after-client\""
+      },
+      "container_id": "ed4524a14b1d6148aa6e35d7d7916b80ee0e523499dfed4b1416a44d3dbb51fb",
+      "started_at": "2026-12-20T13:03:23.364005021Z",
+      "stop": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-20T13:03:23.364005021Z",
+        "FinishedAt": "2026-12-20T13:03:52.940854112Z",
+        "Health": {
+          "Status": "unhealthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-20T13:03:28.492042331Z",
+              "End": "2026-12-20T13:03:28.568811078Z",
+              "ExitCode": 1,
+              "Output": "failed to ping localhost:25565 : could not connect to Minecraft server: dial tcp [::1]:25565: connect: connection refused"
+            },
+            {
+              "Start": "2026-12-20T13:03:33.570417858Z",
+              "End": "2026-12-20T13:03:33.688498657Z",
+              "ExitCode": 1,
+              "Output": "failed to ping localhost:25565 : could not connect to Minecraft server: dial tcp [::1]:25565: connect: connection refused"
+            },
+            {
+              "Start": "2026-12-20T13:03:38.691785322Z",
+              "End": "2026-12-20T13:03:38.902328331Z",
+              "ExitCode": 1,
+              "Output": "failed to ping localhost:25565 : could not connect to Minecraft server: dial tcp [::1]:25565: connect: connection refused"
+            },
+            {
+              "Start": "2026-12-20T13:03:43.908948778Z",
+              "End": "2026-12-20T13:03:44.154638855Z",
+              "ExitCode": 0,
+              "Output": "localhost:25565 : version=26.2 online=0 max=3 motd='A Minecraft Server'\n"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "player": "CompRestart",
+      "entity": 22,
+      "reads": {
+        "nbt_101": "\"wishicraft-compose-A-882c83e8-6f28-4190-8d2d-d6381f65391c\"",
+        "nbt_102": "\"progress-after-client\""
+      },
+      "container_id": "c60ff7bafa35022f2d70fdb98e60f48665080eaa65980f9a45ea2a8c24827b75",
+      "started_at": "2026-12-20T13:04:06.987075219Z",
+      "stop": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-20T13:04:06.987075219Z",
+        "FinishedAt": "2026-12-20T13:04:32.087476501Z",
+        "Health": {
+          "Status": "unhealthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-20T13:04:12.122965544Z",
+              "End": "2026-12-20T13:04:12.218233735Z",
+              "ExitCode": 1,
+              "Output": "failed to ping localhost:25565 : could not connect to Minecraft server: dial tcp [::1]:25565: connect: connection refused"
+            },
+            {
+              "Start": "2026-12-20T13:04:17.219820482Z",
+              "End": "2026-12-20T13:04:17.320225877Z",
+              "ExitCode": 1,
+              "Output": "failed to ping localhost:25565 : could not connect to Minecraft server: dial tcp [::1]:25565: connect: connection refused"
+            },
+            {
+              "Start": "2026-12-20T13:04:22.321298707Z",
+              "End": "2026-12-20T13:04:22.475839604Z",
+              "ExitCode": 1,
+              "Output": "failed to ping localhost:25565 : could not connect to Minecraft server: dial tcp [::1]:25565: connect: connection refused"
+            },
+            {
+              "Start": "2026-12-20T13:04:27.4773342Z",
+              "End": "2026-12-20T13:04:27.683912878Z",
+              "ExitCode": 0,
+              "Output": "localhost:25565 : version=26.2 online=0 max=3 motd='A Minecraft Server'\n"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "disposable offline Vanilla only",
+  "image": "ghcr.io/itzg/minecraft-server:2026.11.1-java25@sha256:d730a1978d4a0e5ae5852784a29e4692864a051a47ba9ef8e43228c9bbafb3e2",
+  "source_head": "cfaafeabb9986fcf00aa91df5cac44937c0fc764",
+  "compose_version": "v2.40.3",
+  "fixed_host_path_boundary": {
+    "entry": "unmodified targeted_runtime.apply START",
+    "aws_imds_adapters": "synthetic in-memory operation/lease and instance ID",
+    "result": "TARGET_MISMATCH",
+    "qualified": false,
+    "reason": "Multi-game authority requires canonical /srv/minecraft/games/<game>/server; fixture bind source is workspace-local. No predicate was modified or bypassed."
+  },
+  "raw_artifact_sha256": {
+    "run_compose.py": "05aeca5d82babbae598bd04664b6cccecb717d3a7a768bfcbb07bce772ae5fd0",
+    "prepare_render.py": "816e6295686a73556736752fb1de6ed7cd3acf3af2a50dd469d92ceb149d38af",
+    "prepare_data.sh": "c9354f753327636920fa84b2fc7fd96cf9bf1d32c070a2ca92c94fa4a4acbb6d",
+    "seed_data.py": "bf7dcf31f365b464dec3fca37189efa693bca58520df04e43ae5325f01279526",
+    "runner.log": "7158db208cc1dc91b9fee80c2186a6cae62d457ff1f2b5958d60415277a2c743",
+    "fixture-parameters.json": "a441cfeedc38cc7ef6f10267e414527ec072ba598b834086737c1760c44d2a9f",
+    "setup-rcon.json": "1e0b0d8c848792f1718be42157e32413239788cf81d23afb90eff9c5886e252c",
+    "host-apply-boundary.json": "c9cf1b5a795530b009c39e00a6f51cb0f34b3f89a23868594e803336082cd8db",
+    "final-permissions.txt": "a6350438684fd08740322992746afd4912591111d20f5941d593197371560ded",
+    "op-compose-first.client.log": "a53cd747d92b0fe885df4d7207acbafec8bbf69b3b091037ee9b14b0e682c5ba",
+    "op-compose-first.server.log": "787313079dbf4b5fded3acc16f5a1cf4e2b366ead9634102fe787fe7a774d043",
+    "op-compose-first.runtime.txt": "d19bde3601e16ccaa9997cd4fae47bf15859e28932e8b1b3ab26ba8ccb55c728",
+    "op-compose-first.rcon-save.txt": "44e0bd6968c5b47b63ef17fb65822b25c04a2d727b2ff7aa574e14ea5413b47b",
+    "op-compose-first.stopped.json": "15a43a4b58379e114285b3cf7baf13d15bc6d49e8200862a6367406975078e32",
+    "op-compose-first.container.json": "0026f8d4cc3a921f876943c10b6f9cf0d9f1735633e3be93b12b5924d627c7d2",
+    "op-compose-first.host-persistence-boundary.txt": "9d3cb2cebab74f92a6e863a5e6e3b04bfc557febb5039cbf3a27cdd9a0b0f4b9",
+    "op-compose-restart.client.log": "2dbe1880d838596876c483720af55ea9b9118d7fda3004392a6c31873c51d1f7",
+    "op-compose-restart.server.log": "36fd9824e22825b6b4cfac33fd6c9da46921a8da31c79be6fa41b8fc8457a138",
+    "op-compose-restart.runtime.txt": "fcea2bb45871ba6dcbed8a1966e639d5956a7561c01b914f13d2787a5f98414e",
+    "op-compose-restart.rcon-save.txt": "44e0bd6968c5b47b63ef17fb65822b25c04a2d727b2ff7aa574e14ea5413b47b",
+    "op-compose-restart.stopped.json": "d19489430cd2b8b359d5873887132325a3ac1b3fa3c7266b80c1b228f0ebbe1c",
+    "op-compose-restart.container.json": "03ecfcb8553c5f9571bd4bf282eb2a741bdc2958874bfd4959929b3d69e589bc",
+    "op-compose-restart.host-persistence-boundary.txt": "9d3cb2cebab74f92a6e863a5e6e3b04bfc557febb5039cbf3a27cdd9a0b0f4b9"
+  }
+}

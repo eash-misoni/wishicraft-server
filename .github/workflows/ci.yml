@@ -158,6 +158,31 @@ jobs:
       - name: Verify Common and Game policy through real Reset generations
         run: sudo --preserve-env=CI python3 tests/integration/targeted_runtime_docker.py --whitelist-reset
 
+  candidate-vanilla-host-qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      WISHICRAFT_QUALIFICATION_OUTPUT: /tmp/wishicraft-candidate-vanilla-evidence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: tools/dev-env run -- uv sync --frozen --all-groups
+      - name: Qualify candidate Vanilla entrypoint and stock host START/STOP
+        run: >-
+          sudo --preserve-env=CI,WISHICRAFT_QUALIFICATION_OUTPUT
+          .venv/bin/python tests/integration/java25_vanilla_host.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-vanilla-host-evidence
+          path: ${{ env.WISHICRAFT_QUALIFICATION_OUTPUT }}
+          if-no-files-found: warn
+          retention-days: 7
+
   lambda-artifact:
     runs-on: ubuntu-latest
     timeout-minutes: 20
