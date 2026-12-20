@@ -13,7 +13,7 @@ local join gate と標準 image 起動の fixture 方式を必要な範囲だけ
 - 名前解決結果は接続候補であり、Game/world/run の証明ではない。新 run では現在の endpoint と run を再照合する。
 
 今回の `FixedNameResolver` は差し替え可能な dictionary fixture。
-同じ `a.world.local.test` に後続 run の別 literal IP/port を設定し、古い実観測を渡しても
+同じ `a.world.local.test` に後続 run の別 literal IP/port を設定し、前 run を表す合成観測を渡しても
 同じ worker が WAITING を返し、成功時刻を記録しないことを unit test で確認する。
 この後続 run は model fixture であり、実 A 再起動や DNS 到達・TTL/cache/伝播・IPv4 割当/解放の試験ではない。
 DNS/AWS/network 基盤や STOP の新機能は実装しない。
