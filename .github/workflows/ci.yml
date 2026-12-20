@@ -164,7 +164,7 @@ jobs:
     permissions:
       contents: read
     env:
-      WISHICRAFT_QUALIFICATION_OUTPUT: ${{ runner.temp }}/candidate-vanilla-evidence
+      WISHICRAFT_QUALIFICATION_OUTPUT: /tmp/wishicraft-candidate-vanilla-evidence
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
